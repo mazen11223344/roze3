@@ -122,9 +122,11 @@ object Actions {
         var number = digits; var label = digits
         if (digits.length < 5) {
             if (ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return NO_PERM
-            val P = ContactsContract.CommonDataKinds.Phone
+            val phoneUri = ContactsContract.CommonDataKinds.Phone.CONTENT_URI
+            val displayName = ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME
+            val phoneNumber = ContactsContract.CommonDataKinds.Phone.NUMBER
             var found = false
-            ctx.contentResolver.query(P.CONTENT_URI, arrayOf(P.DISPLAY_NAME, P.NUMBER), "${P.DISPLAY_NAME} LIKE ?",
+            ctx.contentResolver.query(phoneUri, arrayOf(displayName, phoneNumber), "$displayName LIKE ?",
                 arrayOf("%${target.trim()}%"), null)?.use { c ->
                 if (c.moveToFirst()) { label = c.getString(0); number = c.getString(1); found = true }
             }
